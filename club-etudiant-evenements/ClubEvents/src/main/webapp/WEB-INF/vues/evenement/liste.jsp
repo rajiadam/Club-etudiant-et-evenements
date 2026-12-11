@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.util.List,ma.est.clubs.domain.Evenement" %>
+<%@ page import="java.time.format.DateTimeFormatter" %>
 
 <%!
     private String texteHtml(String texte) {
@@ -15,6 +16,7 @@
 <%
     List<Evenement> evenements =
         (List<Evenement>) request.getAttribute("evenements");
+    DateTimeFormatter formatDate = DateTimeFormatter.ofPattern("dd/MM/yyyy à HH:mm");
 %>
 
 <!DOCTYPE html>
@@ -22,8 +24,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Événements du club</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+    <jsp:include page="/WEB-INF/vues/commun/header.jsp" />
     <main>
         <h1>Événements du club</h1>
 
@@ -50,7 +55,7 @@
                                 </a>
                             </td>
                             <td><%= texteHtml(evenement.getLieu()) %></td>
-                            <td>${evenement.dateDebut}</td>
+                            <td><%= evenement.getDateDebut().format(formatDate) %></td>
                             <td>${evenement.capacite}</td>
                         </tr>
                     <% } %>
@@ -58,5 +63,6 @@
             </table>
         <% } %>
     </main>
+    <jsp:include page="/WEB-INF/vues/commun/footer.jsp" />
 </body>
 </html>
