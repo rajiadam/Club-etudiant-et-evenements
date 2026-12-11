@@ -1,0 +1,19 @@
+# Fichiers compilés
+*.class
+build/
+bin/
+*.war
+
+# Eclipse (propre à chaque PC)
+.metadata/
+.settings/
+.classpath
+.project
+Servers/
+
+# Mot de passe de la base
+**/db.properties
+
+# Système
+.DS_Store
+Thumbs.db
