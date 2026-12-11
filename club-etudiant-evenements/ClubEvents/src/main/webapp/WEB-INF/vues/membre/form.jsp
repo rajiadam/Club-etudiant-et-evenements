@@ -17,16 +17,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un membre</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+    <jsp:include page="/WEB-INF/vues/commun/header.jsp" />
     <main>
         <h1>Ajouter un membre</h1>
 
         <% if (request.getAttribute("erreur") != null) { %>
-            <p role="alert">
-                Le membre n’a pas pu être enregistré.
-                Vérifiez les champs et assurez-vous que le courriel est unique.
-            </p>
+            <p role="alert"><%= texteHtml((String) request.getAttribute("erreur")) %></p>
         <% } %>
 
         <form method="post" action="${pageContext.request.contextPath}/membres">
@@ -63,5 +63,6 @@
             </a>
         </p>
     </main>
+    <jsp:include page="/WEB-INF/vues/commun/footer.jsp" />
 </body>
 </html>
