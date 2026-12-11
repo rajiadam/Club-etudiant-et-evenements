@@ -21,8 +21,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Membres du club</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+    <jsp:include page="/WEB-INF/vues/commun/header.jsp" />
     <main>
         <h1>Membres du club</h1>
 
@@ -61,5 +64,6 @@
             </a>
         </p>
     </main>
+    <jsp:include page="/WEB-INF/vues/commun/footer.jsp" />
 </body>
 </html>
