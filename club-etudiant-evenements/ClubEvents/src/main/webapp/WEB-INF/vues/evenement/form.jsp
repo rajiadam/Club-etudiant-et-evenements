@@ -25,8 +25,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Ajouter un événement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+    <jsp:include page="/WEB-INF/vues/commun/header.jsp" />
     <main>
         <p>
             <a href="${pageContext.request.contextPath}/evenements">
@@ -37,9 +40,7 @@
         <h1>Ajouter un événement</h1>
 
         <% if (request.getAttribute("erreur") != null) { %>
-            <p role="alert">
-                L’événement n’a pas pu être enregistré. Vérifiez les champs saisis.
-            </p>
+            <p role="alert"><%= texteHtml((String) request.getAttribute("erreur")) %></p>
         <% } %>
 
         <% if (!categoriesDisponibles) { %>
@@ -102,5 +103,6 @@
             </button>
         </form>
     </main>
+    <jsp:include page="/WEB-INF/vues/commun/footer.jsp" />
 </body>
 </html>
