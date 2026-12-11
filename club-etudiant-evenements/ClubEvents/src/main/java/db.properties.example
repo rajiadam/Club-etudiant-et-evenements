@@ -1,0 +1,5 @@
+# Copier ce fichier en db.properties (même dossier : src/main/java) et mettre votre mot de passe MySQL.
+# db.properties n'est pas envoyé sur GitHub (.gitignore).
+db.url=jdbc:mysql://localhost:3306/club_etudiant?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Africa/Casablanca
+db.user=root
+db.password=CHANGE_MOI
