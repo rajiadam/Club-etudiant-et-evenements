@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.time.format.DateTimeFormatter" %>
-<%@ page import="ma.est.clubs.domain.Compte,ma.est.clubs.domain.Evenement" %>
+<%@ page import="ma.est.clubs.domain.Compte,ma.est.clubs.domain.Evenement,ma.est.clubs.domain.Role" %>
 
 <%!
     private String texteHtml(String texte) {
@@ -27,8 +27,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Fiche de l’événement</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
+    <jsp:include page="/WEB-INF/vues/commun/header.jsp" />
     <main>
         <p>
             <a href="${pageContext.request.contextPath}/evenements">
@@ -39,7 +42,7 @@
         <h1><%= texteHtml(evenement.getTitre()) %></h1>
 
         <% if (message != null) { %>
-            <p role="status"><%= texteHtml(message) %></p>
+            <p role="status" class="message"><%= texteHtml(message) %></p>
         <% } %>
 
         <p><%= texteHtml(evenement.getDescription()) %></p>
@@ -55,6 +58,15 @@
             <dd>${evenement.capacite} places</dd>
         </dl>
 
+        <% if (compte != null && compte.getRole() == Role.ADMIN) { %>
+            <p>
+                <a class="bouton clair"
+                   href="${pageContext.request.contextPath}/inscriptions?idEvenement=${evenement.id}">
+                    Voir les inscrits
+                </a>
+            </p>
+        <% } %>
+
         <% if (compte != null && compte.getIdMembre() != null) { %>
             <form method="post"
                   action="${pageContext.request.contextPath}/inscriptions">
@@ -63,5 +75,6 @@
             </form>
         <% } %>
     </main>
+    <jsp:include page="/WEB-INF/vues/commun/footer.jsp" />
 </body>
 </html>
