@@ -11,7 +11,7 @@ Mini-projet du module *Architecture MVC et JEE* · EST Khénifra · 2026 – 202
 ![Tomcat](https://img.shields.io/badge/Tomcat-10-9aab6b?style=flat-square)
 ![MySQL](https://img.shields.io/badge/MySQL-8-c18b4b?style=flat-square)
 
-<img src="docs/captures/evenements.jpg" alt="Liste des événements" width="820">
+<img src="https://i.ibb.co/FkFfktk3/Whats-App-Image-2026-12-11-at-16-30-10-1.jpg" alt="Liste des événements" width="820">
 
 </div>
 
@@ -40,11 +40,11 @@ L’administrateur ajoute les événements et les membres, et voit qui est inscr
 
 | Connexion | Ajouter un événement |
 |---|---|
-| <img src="docs/captures/login.jpg" width="400"> | <img src="docs/captures/form_evenement.jpg" width="400"> |
+| <img src="https://i.ibb.co/BKcDscyZ/Whats-App-Image-2026-12-11-at-16-29-55-1.jpg" width="400"> | <img src="https://i.ibb.co/Q7cW9hhW/Whats-App-Image-2026-12-11-at-16-30-26-1.jpg" width="400"> |
 
 | Membres du club |
 |---|
-| <img src="docs/captures/membres.jpg" width="820"> |
+| <img src="https://i.ibb.co/vvX8pNgQ/Whats-App-Image-2026-12-11-at-16-30-40-1.jpg" width="820"> |
 
 ---
 
